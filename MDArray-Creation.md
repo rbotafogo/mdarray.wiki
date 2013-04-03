@@ -2,12 +2,12 @@ Build byte array with given shape [2, 2, 3] and all values equal to 0 (zero).  N
 
 a = MDArray.byte([2, 2, 3])
 
-assert_equal([2, 2, 3], a.shape)
-assert_equal(3, a.ndim)
-assert_equal(12, a.size)
-assert_equal("byte", a.dtype)
-assert_equal(0, a[0, 0, 0])
-assert_equal(0, a[1, 1, 2])
+* assert_equal([2, 2, 3], a.shape)
+* assert_equal(3, a.ndim)
+* assert_equal(12, a.size)
+* assert_equal("byte", a.dtype)
+* assert_equal(0, a[0, 0, 0])
+* assert_equal(0, a[1, 1, 2])
 
 Cannot write a boolean value on a byte array
 assert_raise ( RuntimeError ) { a[0, 0, 0] = true }
