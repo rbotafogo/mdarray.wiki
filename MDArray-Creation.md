@@ -319,7 +319,3 @@ assert_equal(a[0, 0, 0], -56)
       struct.print
 
     end
-
-  end
-
-end
