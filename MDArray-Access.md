@@ -51,10 +51,7 @@
     end
 
     #-------------------------------------------------------------------------------------
-    # It is possible to use negative indexing by using methods set and get. Indexing with
-    # Unlike NumPy, [] does not allow negative indices. Accessing an array with [] is 
-    # faster than using get as [] does not require convertion of negative indices to 
-    # positive ones.
+    # It is possible to use negative indexing with [], but not with methods get and set.
     #-------------------------------------------------------------------------------------
 
     should "allow working with negative indices" do
@@ -169,18 +166,6 @@
 
     end
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-=begin
-    should "traverse the array over given axes" do
-
-      @b.each_over_axes([0]) do |elmt|
-        p elmt
-      end
-
-    end
-=end
     #-------------------------------------------------------------------------------------
     #
     #-------------------------------------------------------------------------------------
