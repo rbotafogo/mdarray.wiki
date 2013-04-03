@@ -199,7 +199,3 @@
       assert_equal(1.51, c[0, 0])
 
     end
-
-  end
-  
-end
