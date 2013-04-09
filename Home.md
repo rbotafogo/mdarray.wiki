@@ -11,6 +11,8 @@ For example, the coordinates of a point in 3D space [1, 2, 1] is an array of ran
 >> [[ 1., 0., 0.], 
 >>  [ 0., 1., 2.]]
 
+## Getting Started
+
 * [MDArray Creation](https://github.com/rbotafogo/mdarray/wiki/MDArray-Creation)
 
 * [Accessing data in an MDArray](https://github.com/rbotafogo/mdarray/wiki/MDArray-Access)
