@@ -52,3 +52,5 @@ In MDArray dimensions are called axes. The number of axes is its rank.  For exam
 * [MDArray Creation](https://github.com/rbotafogo/mdarray/wiki/MDArray-Creation)
 
 * [Accessing data in an MDArray](https://github.com/rbotafogo/mdarray/wiki/MDArray-Access)
+
+* [Operators] (https://github.com/rbotafogo/mdarray/wiki/Operators)
