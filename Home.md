@@ -16,8 +16,7 @@ MDArray main object is the homogeneous multidimensional array. It is a table of 
   + Binary Operators: &, |, ^, ~ (binary_ones_complement), <<, >>;
   + Ruby Math functions: acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, cos, erf, exp, gamma, 
       hypot, ldexp, log, log10, log2, sin, sinh, sqrt, tan, tanh, neg;
-
-
+  + Easy manipulation of arrays: reshape, reduce dimension, permute, section, slice, etc;
 
 * MDArray is similar to:
 
@@ -35,6 +34,16 @@ MDArray main object is the homogeneous multidimensional array. It is a table of 
 
   + JRuby 1.7.3
   + Java 7
+
+* Installation
+
+  + Need JRuby installed
+  + jruby -S gem install mdarray
+
+* Author
+
+  Rodrigo Botafogo: rodrigo.a.botafogo@gmail.com
+
 
 In MDArray dimensions are called axes. The number of axes is rank.
 
