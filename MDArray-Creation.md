@@ -16,22 +16,31 @@ Number of dimensions: <br>
 \> a.ndim <br>
 3 <br>
 
-\> a.ndim <br>
+Size of the array, the number of elements in it: <br>
+\> a.size <br>
 12 <br>
 
+The type of the array: <br>
 \> a.dtype <br>
 "byte" <br>
 
-* assert_equal(0, a[0, 0, 0])
-* assert_equal(0, a[1, 1, 2])
+Accessing elements of an array is done by using [] to index the element. <br>
 
-Cannot write a boolean value on a byte array
-assert_raise ( RuntimeError ) { a[0, 0, 0] = true }
+\> a[0, 0, 0] <br>
+0 <br>
 
-Writing a double value on byte array will cast double to byte
+\> a[1, 1, 2] <br>
+0 <br>
 
-a[0, 0, 0] = 10.25
-assert_equal(a[0, 0, 0], 10)
+Unlike Ruby arrays, an MDArray has a uniform and fixed type, so trying to add values from a different type in an MDArray will raise an exception.  In this case a RuntimeError. 
+
+assert_raise ( RuntimeError ) { a[0, 0, 0] = true } <br>
+
+Writing a double value on byte array will cast double to byte: <br>
+
+\> a[0, 0, 0] = 10.25 <br>
+\> a[0, 0, 0] <br>
+10 <br>
 
 a[0, 0, 0] = 200
 assert_equal(a[0, 0, 0], -56)
