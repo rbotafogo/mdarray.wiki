@@ -24,7 +24,7 @@ MDArray main object is the homogeneous multidimensional array. It is a table of 
   + Experimental!  Specification may be changed;
   + Far from completed;
   + Bugs may be included;
-  + No document;
+  + No documentation;
   + Performance needs improvement.
 
 * Tested Platform
