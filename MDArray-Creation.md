@@ -4,33 +4,37 @@ MDArrays can be of the following types:
 
 To create a new MDArray one needs to inform at least the type and shape of the array.  It is also possible to pass to the array factory initialization data, but this is not required.  When no initialization data is provided, the array is initialized with 0.  For instance, to create a byte array of shape [2, 2, 3] and all values equal to 0 (zero).  No initialization data is given:
 
-a = MDArray.byte([2, 2, 3])
+    @a = MDArray.byte([2, 2, 3])
 
 We can now check some basic informatin about array a:
 
-Shape of the array: <br>
-\> a.shape <br>
-[2, 2, 3] <br>
+Shape of the array:
 
-Number of dimensions: <br>
-\> a.ndim <br>
-3 <br>
+    > @a.shape
+    [2, 2, 3]
 
-Size of the array, the number of elements in it: <br>
-\> a.size <br>
-12 <br>
+Number of dimensions:
 
-The type of the array: <br>
-\> a.dtype <br>
-"byte" <br>
+    > a.ndim <br>
+    3
+
+Size of the array, the number of elements in it:
+
+    > a.size
+    12
+
+The type of the array:
+
+    > a.dtype
+    "byte"
 
 Accessing elements of an array is done by using [] to index the element. <br>
 
-\> a[0, 0, 0] <br>
-0 <br>
+    > a[0, 0, 0]
+    0
 
-\> a[1, 1, 2] <br>
-0 <br>
+    > a[1, 1, 2]
+    0
 
 Unlike Ruby arrays, an MDArray has a uniform and fixed type, so trying to add values from a different type in an MDArray will raise an exception.  In this case a RuntimeError. 
 
@@ -44,10 +48,8 @@ Writing a double value on byte array will cast double to byte: <br>
 
 a[0, 0, 0] = 200
 assert_equal(a[0, 0, 0], -56)
+   
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
 
     should "create short array" do
 
