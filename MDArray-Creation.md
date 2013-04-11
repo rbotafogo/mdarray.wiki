@@ -15,39 +15,39 @@ Shape of the array:
 
 Number of dimensions:
 
-    > a.ndim <br>
+    > @a.ndim
     3
 
 Size of the array, the number of elements in it:
 
-    > a.size
+    > @a.size
     12
 
 The type of the array:
 
-    > a.dtype
+    > @a.dtype
     "byte"
 
 Accessing elements of an array is done by using [] to index the element. <br>
 
-    > a[0, 0, 0]
+    > @a[0, 0, 0]
     0
 
-    > a[1, 1, 2]
+    > @a[1, 1, 2]
     0
 
 Unlike Ruby arrays, an MDArray has a uniform and fixed type, so trying to add values from a different type in an MDArray will raise an exception.  In this case a RuntimeError. 
 
-assert_raise ( RuntimeError ) { a[0, 0, 0] = true } <br>
+    assert_raise ( RuntimeError ) { a[0, 0, 0] = true }
 
-Writing a double value on byte array will cast double to byte: <br>
+Writing a double value on byte array will cast double to byte:
 
-\> a[0, 0, 0] = 10.25 <br>
-\> a[0, 0, 0] <br>
-10 <br>
+    > a[0, 0, 0] = 10.25
+    > a[0, 0, 0]
+    10
 
-a[0, 0, 0] = 200
-assert_equal(a[0, 0, 0], -56)
+    a[0, 0, 0] = 200
+    assert_equal(a[0, 0, 0], -56)
    
 
 
