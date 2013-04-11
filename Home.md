@@ -4,12 +4,37 @@ MDArray is a multi dimensional array implemented for JRuby with similar function
 
 Copying from numpy documentation but also valid for MDArray:
 
-MDArray main object is the homogeneous multidimensional array. It is a table of elements (usually numbers), all of the same type, indexed by a tuple of positive integers. In MDArray dimensions are called axes. The number of axes is rank.
+MDArray main object is the homogeneous multidimensional array. It is a table of elements (usually numbers), all of the same type, indexed by a tuple of positive integers. 
 
-For example, the coordinates of a point in 3D space [1, 2, 1] is an array of rank 1, because it has one axis. That axis has a length of 3. In example pictured below, the array has rank 2 (it is 2-dimensional). The first dimension (axis) has a length of 2, the second dimension has a length of 3.
+* MDArray Properties
 
->> [[ 1., 0., 0.], 
->>  [ 0., 1., 2.]]
+  + Easy calculation for large numerical multi dimensional arrays;
+  + Basic types are: boolean, byte, short, int, long, float, double, string, structure;
+  + Based on JRuby, which allows importing Java libraries.  Version 0.4.0 only imports Java-NetCDF;
+  + 
+
+* MDArray is similar to:
+
+  + Ruby/NArray, Python/NumPy, Perl/PDL, Yorick, IDL
+
+* MDArray is far from completed!
+
+  + Experimental!  Specification may be changed;
+  + Far from completed;
+  + Bugs may be included;
+  + No document;
+  + Performance needs improvement.
+
+* Tested Platform
+
+  + JRuby 1.7.3
+  + Java 7
+
+In MDArray dimensions are called axes. The number of axes is rank.
+
+For example, the coordinates of a point in 3D space [1, 2, 1] is an array of rank 1, because it has one axis. That axis has a length of 3. In the example pictured below, the array has rank 2 (it is 2-dimensional). The first dimension (axis) has a length of 2, the second dimension has a length of 3.
+
+
 
 ## Using MDArray
 
