@@ -11,7 +11,13 @@ MDArray main object is the homogeneous multidimensional array. It is a table of 
   + Easy calculation for large numerical multi dimensional arrays;
   + Basic types are: boolean, byte, short, int, long, float, double, string, structure;
   + Based on JRuby, which allows importing Java libraries.  Version 0.4.0 only imports Java-NetCDF;
-  + 
+  + Operator: +,-,*,/,%,**, >, >=, etc.
+  + Functions: abs, ceil, floor, truncate, is_zero, square, cube, fourth;
+  + Binary Operators: &, |, ^, ~ (binary_ones_complement), <<, >>;
+  + Ruby Math functions: acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, cos, erf, exp, gamma, 
+      hypot, ldexp, log, log10, log2, sin, sinh, sqrt, tan, tanh, neg;
+
+
 
 * MDArray is similar to:
 
