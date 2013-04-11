@@ -1,11 +1,27 @@
-Build byte array with given shape [2, 2, 3] and all values equal to 0 (zero).  No initialization data given:
+MDArrays can be of the following types:
+
++ boolean, byte, short, int, long, float, double, string, structure.
+
+To create a new MDArray one needs to inform at least the type and shape of the array.  It is also possible to pass to the array factory initialization data, but this is not required.  When no initialization data is provided, the array is initialized with 0.  For instance, to create a byte array of shape [2, 2, 3] and all values equal to 0 (zero).  No initialization data is given:
 
 a = MDArray.byte([2, 2, 3])
 
-* assert_equal([2, 2, 3], a.shape)
-* assert_equal(3, a.ndim)
-* assert_equal(12, a.size)
-* assert_equal("byte", a.dtype)
+We can now check some basic informatin about array a:
+
+Shape of the array: <br>
+\> a.shape <br>
+[2, 2, 3] <br>
+
+Number of dimensions: <br>
+\> a.ndim <br>
+3 <br>
+
+\> a.ndim <br>
+12 <br>
+
+\> a.dtype <br>
+"byte" <br>
+
 * assert_equal(0, a[0, 0, 0])
 * assert_equal(0, a[1, 1, 2])
 
