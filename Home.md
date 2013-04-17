@@ -15,6 +15,8 @@ MDArray main object is the homogeneous multidimensional array. It is a table of 
   + Binary Operators: &, |, ^, ~ (binary_ones_complement), <<, >>;
   + Ruby Math functions: acos, acosh, asin, asinh, atan, atan2, atanh, cbrt, cos, erf, exp, gamma, 
       hypot, ldexp, log, log10, log2, sin, sinh, sqrt, tan, tanh, neg;
+  + Boolean operations on boolean arrays: and, or, not;
+  + Simple statistics: sum, min, max, mean, weighted_mean;
   + Easy manipulation of arrays: reshape, reduce dimension, permute, section, slice, etc.
 
 * MDArray is similar to:
