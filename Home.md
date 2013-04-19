@@ -1,9 +1,5 @@
 # Welcome to the MDArray wiki!
 
-## Version 0.4.2 is broken... Version 0.4.3 is coming soon!  Sorry for the inconvenience.
-
-
-
 MDArray is a multi dimensional array implemented for JRuby with similar functionalities (but still less) to numpy and narray by Masahiro Tanaka. MDArray targets specifically JRuby as it uses Java-NetCDF library from Unidata (http://www.unidata.ucar.edu).
 
 Copying from numpy documentation but also valid for MDArray:
