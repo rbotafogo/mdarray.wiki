@@ -67,26 +67,22 @@ Now lets create a float array with some initialization data:
 Note that the data is shaped according to the given shape, so, in this case
 the array is:
 
-    ``[[0.0 1.0 2.0]``
-     `[3.0 4.0 5.0]]`
+    [[0.0 1.0 2.0]
+     [3.0 4.0 5.0]]
 
 Note also that although the initialization data is in "int" format the resulting array is of type float
 
     > puts float.dtype
     "float"
+    > puts float[0, 1]
+    1.0
 
-      assert_equal(1.0, b[0, 1])
+An array can be create with method arange.  Method arange generates all values in the given range.  If only one argument is given to arange, then all values up to the given value - 1 are generated (d = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14])
 
-    end
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-
-    should "create arrays from arange functions" do 
+    > d = MDArray.arange(15) 
 
       # use method arange to build an int array with a sequence of numbers
-      # d = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
       d = MDArray.arange(15)
       counter = 0
       d.each do |elmt|
