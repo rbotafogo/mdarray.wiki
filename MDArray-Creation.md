@@ -70,45 +70,40 @@ the array is:
     [[0.0 1.0 2.0]
      [3.0 4.0 5.0]]
 
-Note also that although the initialization data is in "int" format the resulting array is of type float
+Note also that although the initialization data is in "int" format, the resulting array is of type float
 
     > puts float.dtype
     "float"
     > puts float[0, 1]
     1.0
 
-An array can be create with method arange.  Method arange generates all values in the given range.  If only one argument is given to arange, then all values up to the given value - 1 are generated (d = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14])
+An array can be create with method arange.  Method arange generates all values in the given range.  If only one argument is given to arange, then all values up to the given value minus 1 are generated. for instance arange(15) will generate: [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14]
 
+    > d = MDArray.arange(15)
+ 
+The following method should return true.
 
-    > d = MDArray.arange(15) 
-
-      # use method arange to build an int array with a sequence of numbers
-      d = MDArray.arange(15)
+    def compare 
       counter = 0
       d.each do |elmt|
-        assert_equal(counter, elmt)
+        if (counter != elmt)
+           false
+        end
         counter += 1
       end
+      true
+    end
 
-      # with 2 arguments we have the begining and ending values for arange
-      # e = [5 6 7 8 9 10 11 12 13 14]
-      e = MDArray.arange(5, 15)
-      counter = 5
-      e.each do |elmt|
-        assert_equal(counter, elmt)
-        counter += 1
-      end
+With 2 arguments we have the begining and ending values for arange
 
-      # with 3 arguments we have the begining, ending and step arguments
-      # f = [10 15 20 25]
-      f = MDArray.arange(10, 30, 5)
-      counter = 10
-      f.each do |elmt|
-        assert_equal(counter, elmt)
-        counter += 5
-      end
+      e = MDArray.arange(5, 15)       # e = [5 6 7 8 9 10 11 12 13 14]
 
-      # typed_arange does the same as arange but for arrays of other type
+With 3 arguments we have the begining, ending and step arguments
+
+      f = MDArray.arange(10, 30, 5)   # f = [10 15 20 25]
+
+Method typed_arange does the same as arange but for arrays of other type
+
       g = MDArray.typed_arange("double", 10, 30)
 
       # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
