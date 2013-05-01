@@ -107,96 +107,40 @@ Method typed_arange does the same as arange but for arrays of other type
       g = MDArray.typed_arange("double", 10, 30)      
       h = MDArray.typed_arange("double", 10, 30, 2.5) # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
 
-should "create array from fromfunction" do
+MDArrays can be creat from method fromfunction.  We use method name "fromfunction" to be consistent with numpy although we do not pass a function but rather a block in Ruby.  The block is called with N parameters, where N is the rank of shape. Each parameter represents the coordinates of the array varying along a specific axis. For example, if shape were [2, 2], then the parameters in turn be (0, 0), (0, 1), (1, 0), (1, 1).
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
+      # arr = [0, 1, 2, 3, 4]
       arr = MDArray.fromfunction("double", [5]) do |x|
         x
       end
-
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
+  
+      # Parameters passed will be (0, 0), (0, 1), (0, 2)... (0, 4), (1, 0), (1, 1), (1, 2)... (4, 4)
       arr = MDArray.fromfunction("double", [5, 5]) do |x, y|
         x + y
       end
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
+      # Anything can be inside the block
       arr = MDArray.fromfunction("double", [2, 3, 4]) do |x, y, z|
         3.21 * x + y + z
       end
-      assert_equal("double", arr.type)
-      assert_equal(0, arr[0, 0, 0])
-      assert_equal(4.21, arr[1, 1, 0])
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      arr = MDArray.fromfunction("int", [2, 3, 4]) do |x, y, z|
-        x + y + z
-      end
-      assert_equal("int", arr.type)
+Up to 7 dimensions, we need to receive parameters independently for efficiency reasons.  After 7 dimensions, fromfunction receives an array.
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5]) do |x, y, z, k|
-        x + y + z + k
-      end
-
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5]) do |x, y, z, k, w|
-        x + y + z + k + w
-      end
-
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5]) do |x, y, z, k, w, i|
-        x + y + z + k + w + i
-      end
-
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
       arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5]) do |x, y, z, k, w, i, l|
         x + y + z + k + w + i + l
       end
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      # Arrays with dimension larger than 7, the data is treated as an array, and we
-      # cannot use the same notation as before.
+MDArrays with dimension larger than 7, the data is treated as an array, and we cannot use the same notation as before.
+
       arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5, 5]) do |x|
         x.inject(:+)
       end
 
-      # creates an array from a function (actually a block).  The name fromfunction
-      # is preserved to maintain API compatibility with NumPy (is it necessary?)
-      # A similar notation as the array can be used for lower dimensions using ruby *
-      # operator.  This is a little less efficient though.
+A similar notation as the array notation above can be used for lower dimensions using ruby operator '*'.  This is a little less efficient though.
+
       arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5]) do |*x|
         x.inject(:+)
       end
-
-    end
-
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-
-    should "create array from arange" do
-
-      arr = MDArray.arange(10)
-      assert_equal("0 1 2 3 4 5 6 7 8 9 ", arr.to_string)
-      arr = MDArray.arange(2, 30)
-      assert_equal("2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 ", 
-                   arr.to_string)
-      arr = MDArray.arange(2, 30, 3)
-      assert_equal("2 5 8 11 14 17 20 23 26 29 ", arr.to_string)
-      # inconsistent result, better to use linspace
-      arr = MDArray.arange(2, 30, 2.5)
-
-    end
-
 
     #-------------------------------------------------------------------------------------
     #
