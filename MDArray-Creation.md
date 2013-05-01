@@ -169,39 +169,18 @@ Crates a boolean array:
 
     bool = MDArray.boolean([2, 2])
     bool[0, 0] = true
+    bool[0, 1] = false
 
-     >
-      assert_equal(bool[0, 0], true)
-      bool[0, 1] = false
-      assert_equal(bool[0, 1], false)
+createS string arrays:
 
-    end
+    sarray = MDArray.string([2, 3], ["hello", "this", "is", "a", "string", "array"])
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+createS struct arrays:
 
-    should "create string arrays" do
+    m = Hash.new
+    m[:hello] = "world"
+    m[:test] = 1.23
 
-      sarray = MDArray.string([2, 3], ["hello", "this", "is", "a", "string", "array"])
-      assert_equal(6, sarray.size)
-      assert_equal("hello", sarray.get([0, 0]))
-      assert_equal("hello this is a string array ", sarray.to_string)
-
-    end
-
-    #-------------------------------------------------------------------------------------
-    # A struct array is an array of pointers to structures
-    #-------------------------------------------------------------------------------------
-
-    should "create struct arrays" do
-
-      m = Hash.new
-      m[:hello] = "world"
-      m[:test] = 1.23
-
-      struct = MDArray.structure([10])
-      struct[0] = m
-      struct.print
-
-    end
+    struct = MDArray.structure([10])
+    struct[0] = m
+    struct.print
