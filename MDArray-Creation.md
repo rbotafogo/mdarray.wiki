@@ -4,28 +4,29 @@ MDArrays can be of the following types:
 
 To create a new MDArray one needs to inform at least the type and shape of the array.  It is also possible to pass to the array factory initialization data, but this is not required.  When no initialization data is provided, the array is initialized with 0.  For instance, to create a byte array of shape [2, 2, 3] and all values equal to 0 (zero).  No initialization data is given:
 
-    @a = MDArray.byte([2, 2, 3])
+    > require `mdarray`
+    > @a = MDArray.byte([2, 2, 3])
 
 We can now check some basic informatin about array a:
 
 Shape of the array:
 
-    > @a.shape
+    > puts @a.shape
     [2, 2, 3]
 
 Number of dimensions:
 
-    > @a.ndim
+    > puts @a.ndim
     3
 
 Size of the array, the number of elements in it:
 
-    > @a.size
+    > puts @a.size
     12
 
 The type of the array:
 
-    > @a.dtype
+    > puts @a.dtype
     "byte"
 
 Accessing elements of an array is done by using [] to index the element. <br>
@@ -38,16 +39,18 @@ Accessing elements of an array is done by using [] to index the element. <br>
 
 Unlike Ruby arrays, an MDArray has a uniform and fixed type, so trying to add values from a different type in an MDArray will raise an exception.  In this case a RuntimeError. 
 
-    assert_raise ( RuntimeError ) { a[0, 0, 0] = true }
+    > a[0, 0, 0] = true
+    RuntimeError
 
 Writing a double value on byte array will cast double to byte:
 
     > a[0, 0, 0] = 10.25
-    > a[0, 0, 0]
+    > puts a[0, 0, 0]
     10
 
-    a[0, 0, 0] = 200
-    assert_equal(a[0, 0, 0], -56)
+    > a[0, 0, 0] = 200
+    > puts a[0, 0, 0] 
+    -56
    
 
 
