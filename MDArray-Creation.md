@@ -104,23 +104,10 @@ With 3 arguments we have the begining, ending and step arguments
 
 Method typed_arange does the same as arange but for arrays of other type
 
-      g = MDArray.typed_arange("double", 10, 30)
+      g = MDArray.typed_arange("double", 10, 30)      
+      h = MDArray.typed_arange("double", 10, 30, 2.5) # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
 
-      # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
-      h = MDArray.typed_arange("double", 10, 30, 2.5)
-      counter = 10
-      h.each do |elmt|
-        assert_equal(counter, elmt)
-        counter += 2.5
-      end
-
-    end
-
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-
-    should "create array from fromfunction" do
+should "create array from fromfunction" do
 
       # creates an array from a function (actually a block).  The name fromfunction
       # is preserved to maintain API compatibility with NumPy (is it necessary?)
