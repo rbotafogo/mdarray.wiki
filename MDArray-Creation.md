@@ -142,67 +142,28 @@ A similar notation as the array notation above can be used for lower dimensions 
         x.inject(:+)
       end
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+Method linspace returns evenly spaced numbers over a specified interval.
 
-    should "create array from linspace" do
+      arr = MDArray.linspace("double", 0, 2, 9) # [0.0, 0.5, 1.0, 1.5, 2.0]
 
-      arr = MDArray.linspace("double", 0, 2, 9)
-      assert_equal(0.0, arr[0])
-      assert_equal(0.5, arr[2])
-      assert_equal(1.0, arr[4])
-      assert_equal(1.5, arr[6])
-      assert_equal(2.0, arr[8])
+Initializes an array with ones:
 
-    end
-
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-
-    should "create array with ones" do
-
-      # creates an array with all 1's
       ones = MDArray.ones("byte", [2, 2, 2, 2])
-      assert_equal(1, ones[1, 1, 1, 1])
-      assert_equal(1, ones[1, 0, 1, 0])
 
-    end
+Initializes an array with the given value.  In this case, all elements of MDArray are equal to 5.34:
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+      arr = MDArray.init_with("double", [3, 3], 5.34)
 
-    should "create array with given value" do
+Fill an existing array with the given value.  In the example bellow, array b that was already created will have all values equal to 5.47. 
 
-      # creates an array with a given value and type
-      fives = MDArray.init_with("double", [3, 3], 5.34)
-      assert_equal(5.34, fives[2, 1])
-      assert_equal(5.34, fives[0, 2])
-
-    end
-
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
-
-    should "allow filling the array with data" do
-
-      # fill b with a given value
       b = MDArray.double([2, 3], [0, 1, 2, 3, 4, 5])
       b.fill(5.47)
-      b.each do |elmt|
-        assert_equal(5.47, elmt)
-      end
 
-      # typed_arange does the same as arange but for arrays of other type
+An array can be reshaped with method reshape!.  Method fill can also be used to fill an array with data from another array.  Both arrays need to be of the same shape.
+
       g = MDArray.typed_arange("double", 6)
       g.reshape!([2, 3])
       b.fill(g)
-      assert_equal(b.to_string, g.to_string)
-
-    end
 
     #-------------------------------------------------------------------------------------
     #
