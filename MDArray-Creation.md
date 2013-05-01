@@ -52,7 +52,7 @@ Writing a double value on byte array will cast double to byte:
     > puts a[0, 0, 0] 
     -56
    
-Now, lets build a "short" array. Both MDArray.build("short", <dimension>) or MDArray.short(<dimension>) can be used:
+Now, lets build a "short" array. Both MDArray.build("short", \<dimension>) or MDArray.short(\<dimension>) can be used:
 
     > short = MDArray.build("short", [2, 2, 3])
 
@@ -60,15 +60,15 @@ All other types can be build the same way:
 
     > int = MDArray.int([5,5,5,5])
 
-Now lets create a float array with some data:
+Now lets create a float array with some initialization data:
 
     > float = MDArray.float([2, 3], [0, 1, 2, 3, 4, 5, 6])
 
 Note that the data is shaped according to the given shape, so, in this case
 the array is:
 
-    [[0.0 1.0 2.0]
-     [3.0 4.0 5.0]]
+    ``[[0.0 1.0 2.0]``
+     `[3.0 4.0 5.0]]`
 
 Note also that although the initialization data is in "int" format the resulting array is of type float
 
