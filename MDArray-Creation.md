@@ -96,84 +96,81 @@ The following method should return true.
 
 With 2 arguments we have the begining and ending values for arange
 
-      e = MDArray.arange(5, 15)       # e = [5 6 7 8 9 10 11 12 13 14]
+    e = MDArray.arange(5, 15)       # e = [5 6 7 8 9 10 11 12 13 14]
 
 With 3 arguments we have the begining, ending and step arguments
 
-      f = MDArray.arange(10, 30, 5)   # f = [10 15 20 25]
+    f = MDArray.arange(10, 30, 5)   # f = [10 15 20 25]
 
 Method typed_arange does the same as arange but for arrays of other type
 
-      g = MDArray.typed_arange("double", 10, 30)      
-      h = MDArray.typed_arange("double", 10, 30, 2.5) # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
+    g = MDArray.typed_arange("double", 10, 30)      
+    h = MDArray.typed_arange("double", 10, 30, 2.5) # h = [10.0 12.5 15.0 17.5 20.0 22.5 25.0 27.5]
 
 MDArrays can be creat from method fromfunction.  We use method name "fromfunction" to be consistent with numpy although we do not pass a function but rather a block in Ruby.  The block is called with N parameters, where N is the rank of shape. Each parameter represents the coordinates of the array varying along a specific axis. For example, if shape were [2, 2], then the parameters in turn be (0, 0), (0, 1), (1, 0), (1, 1).
 
-      # arr = [0, 1, 2, 3, 4]
-      arr = MDArray.fromfunction("double", [5]) do |x|
-        x
-      end
+    # arr = [0, 1, 2, 3, 4]
+    arr = MDArray.fromfunction("double", [5]) do |x|
+      x
+    end
   
-      # Parameters passed will be (0, 0), (0, 1), (0, 2)... (0, 4), (1, 0), (1, 1), (1, 2)... (4, 4)
-      arr = MDArray.fromfunction("double", [5, 5]) do |x, y|
-        x + y
-      end
+   # Parameters passed will be (0, 0), (0, 1), (0, 2)... (0, 4), (1, 0), (1, 1), (1, 2)... (4, 4)
+    arr = MDArray.fromfunction("double", [5, 5]) do |x, y|
+      x + y
+    end
 
-      # Anything can be inside the block
-      arr = MDArray.fromfunction("double", [2, 3, 4]) do |x, y, z|
-        3.21 * x + y + z
-      end
+    # Anything can be inside the block
+    arr = MDArray.fromfunction("double", [2, 3, 4]) do |x, y, z|
+      3.21 * x + y + z
+    end
 
 Up to 7 dimensions, we need to receive parameters independently for efficiency reasons.  After 7 dimensions, fromfunction receives an array.
 
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5]) do |x, y, z, k, w, i, l|
-        x + y + z + k + w + i + l
-      end
+    arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5]) do |x, y, z, k, w, i, l|
+      x + y + z + k + w + i + l
+    end
 
 MDArrays with dimension larger than 7, the data is treated as an array, and we cannot use the same notation as before.
 
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5, 5]) do |x|
-        x.inject(:+)
-      end
+    arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5, 5, 5, 5]) do |x|
+      x.inject(:+)
+    end
 
 A similar notation as the array notation above can be used for lower dimensions using ruby operator '*'.  This is a little less efficient though.
 
-      arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5]) do |*x|
-        x.inject(:+)
-      end
+    arr = MDArray.fromfunction("double", [5, 5, 5, 5, 5]) do |*x|
+      x.inject(:+)
+    end
 
 Method linspace returns evenly spaced numbers over a specified interval.
 
-      arr = MDArray.linspace("double", 0, 2, 9) # [0.0, 0.5, 1.0, 1.5, 2.0]
+    arr = MDArray.linspace("double", 0, 2, 9) # [0.0, 0.5, 1.0, 1.5, 2.0]
 
 Initializes an array with ones:
 
-      ones = MDArray.ones("byte", [2, 2, 2, 2])
+    ones = MDArray.ones("byte", [2, 2, 2, 2])
 
 Initializes an array with the given value.  In this case, all elements of MDArray are equal to 5.34:
 
-      arr = MDArray.init_with("double", [3, 3], 5.34)
+    arr = MDArray.init_with("double", [3, 3], 5.34)
 
 Fill an existing array with the given value.  In the example bellow, array b that was already created will have all values equal to 5.47. 
 
-      b = MDArray.double([2, 3], [0, 1, 2, 3, 4, 5])
-      b.fill(5.47)
+    b = MDArray.double([2, 3], [0, 1, 2, 3, 4, 5])
+    b.fill(5.47)
 
 An array can be reshaped with method reshape!.  Method fill can also be used to fill an array with data from another array.  Both arrays need to be of the same shape.
 
-      g = MDArray.typed_arange("double", 6)
-      g.reshape!([2, 3])
-      b.fill(g)
+    g = MDArray.typed_arange("double", 6)
+    g.reshape!([2, 3])
+    b.fill(g)
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+Crates a boolean array:
 
-    should "create boolean arrays" do
+    bool = MDArray.boolean([2, 2])
+    bool[0, 0] = true
 
-      bool = MDArray.boolean([2, 2])
-      bool[0, 0] = true
-      assert_raise ( RuntimeError ) { bool[0, 1] = 10.0 }
+     >
       assert_equal(bool[0, 0], true)
       bool[0, 1] = false
       assert_equal(bool[0, 1], false)
