@@ -31,10 +31,10 @@ The type of the array:
 
 Accessing elements of an array is done by using [] to index the element. <br>
 
-    > @a[0, 0, 0]
+    > puts @a[0, 0, 0]
     0
 
-    > @a[1, 1, 2]
+    > puts @a[1, 1, 2]
     0
 
 Unlike Ruby arrays, an MDArray has a uniform and fixed type, so trying to add values from a different type in an MDArray will raise an exception.  In this case a RuntimeError. 
@@ -52,53 +52,29 @@ Writing a double value on byte array will cast double to byte:
     > puts a[0, 0, 0] 
     -56
    
+Now, lets build a "short" array. Both MDArray.build("short", <dimension>) or MDArray.short(<dimension>) can be used:
 
+    > short = MDArray.build("short", [2, 2, 3])
 
-    should "create short array" do
+All other types can be build the same way:
 
-      # build int array with given shape and all values 0
-      a = MDArray.build("short", [2, 2, 3])
-      assert_equal([2, 2, 3], a.shape)
-      assert_equal(3, a.ndim)
-      assert_equal(12, a.size)
-      assert_equal("short", a.dtype)
-      assert_equal(0, a[0, 0, 0])
-      assert_equal(0, a[1, 1, 2])
-      
-    end
+    > int = MDArray.int([5,5,5,5])
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+Now lets create a float array with some data:
 
-    should "create int array" do
+    > float = MDArray.float([2, 3], [0, 1, 2, 3, 4, 5, 6])
 
-      # build int array with given shape and all values 0
-      a = MDArray.build("int", [2, 2, 3])
-      assert_equal([2, 2, 3], a.shape)
-      assert_equal(3, a.ndim)
-      assert_equal(12, a.size)
-      assert_equal("int", a.dtype)
-      assert_equal(0, a[0, 0, 0])
-      assert_equal(0, a[1, 1, 2])
-      
-    end
+Note that the data is shaped according to the given shape, so, in this case
+the array is:
 
-    #-------------------------------------------------------------------------------------
-    #
-    #-------------------------------------------------------------------------------------
+    [[0.0 1.0 2.0]
+     [3.0 4.0 5.0]]
 
-    should "create float array" do
-      
-      # build a float array with shape [2, 3] and the given data.
-      # Note that the data is shaped according to the given shape, so, in this case
-      # the array is:
-      # [[0.0 1.0 2.0]
-      #  [3.0 4.0 5.0]]
-      # Note also that although the data is in "int" format the resulting array
-      # is of type float
-      b = MDArray.float([2, 3], [0, 1, 2, 3, 4, 5, 6])
-      assert_equal("float", b.dtype)
+Note also that although the initialization data is in "int" format the resulting array is of type float
+
+    > puts float.dtype
+    "float"
+
       assert_equal(1.0, b[0, 1])
 
     end
