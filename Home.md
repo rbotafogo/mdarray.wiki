@@ -64,3 +64,5 @@ In MDArray dimensions are called axes. The number of axes is its rank.  For exam
 * [Shape Manipulation] (https://github.com/rbotafogo/mdarray/wiki/Shape~Manipulation)
 
 * [Trigonometry] (https://github.com/rbotafogo/mdarray/wiki/Trigonometry)
+
+* [Views] (https://github.com/rbotafogo/mdarray/wiki/Views)
