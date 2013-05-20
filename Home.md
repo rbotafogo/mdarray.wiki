@@ -1,8 +1,17 @@
 # Welcome to the MDArray wiki!
 
-MDArray is a multi dimensional array implemented for JRuby with similar functionalities (but still less) to numpy and narray by Masahiro Tanaka. MDArray targets specifically JRuby as it uses Java-NetCDF library from Unidata (http://www.unidata.ucar.edu).
+MDArray version 0.5.0 has Just been released. MDArray is a multi dimensional array implemented for JRuby inspired by NumPy (www.numpy.org) and Masahiro Tanaka´s Narray (narray.rubyforge.org). MDArray stands on the shoulders of Java-NetCDF and Parallel Colt.
 
-MDArray main object is the homogeneous multidimensional array. It is a table of elements (usually numbers), all of the same type, indexed by a tuple of positive integers. 
+NetCDF-Java Library is a Java interface to NetCDF files, as well as to many other types of scientific data formats.  It is developed and distributed by Unidata (http://www.unidata.ucar.edu). 
+Parallel Colt (http://grepcode.com/snapshot/repo1.maven.org/maven2/net.sourceforge.parallelcolt/parallelcolt/0.10.0/) is a multithreaded version of Colt (http://acs.lbl.gov/software/colt/).  Colt provides a set of Open Source Libraries for High Performance Scientific and Technical Computing in Java. Scientific and technical computing is characterized by demanding problem sizes and a need for high performance at reasonably small memory footprint.
+
+##MDArray and SciRuby
+
+MDArray subscribes fully to the SciRuby Manifesto (http://sciruby.com/).  
+
+    “Ruby has for some time had no equivalent to the beautifully constructed NumPy, SciPy, and matplotlib         libraries for Python. 
+
+    We believe that the time for a Ruby science and visualization package has come. Sometimes when a solution of sugar and water becomes super-saturated, from it precipitates a pure, delicious, and diabetes-inducing crystal of sweetness, induced by no more than the tap of a finger. So is occurring now, we believe, with numeric and visualization libraries for Ruby.”
 
 * MDArray Properties
   + Easy calculation for large numerical multi dimensional arrays;
