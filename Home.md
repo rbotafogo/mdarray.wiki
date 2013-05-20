@@ -6,7 +6,7 @@ NetCDF-Java Library is a Java interface to NetCDF files, as well as to many othe
 
 Parallel Colt (http://grepcode.com/snapshot/repo1.maven.org/maven2/net.sourceforge.parallelcolt/parallelcolt/0.10.0/) is a multithreaded version of Colt (http://acs.lbl.gov/software/colt/).  Colt provides a set of Open Source Libraries for High Performance Scientific and Technical Computing in Java. Scientific and technical computing is characterized by demanding problem sizes and a need for high performance at reasonably small memory footprint.
 
-##MDArray and SciRuby
+# MDArray and SciRuby
 
 MDArray subscribes fully to the SciRuby Manifesto (http://sciruby.com/).  
 
@@ -14,8 +14,9 @@ MDArray subscribes fully to the SciRuby Manifesto (http://sciruby.com/).
 
 We believe that the time for a Ruby science and visualization package has come. Sometimes when a solution of sugar and water becomes super-saturated, from it precipitates a pure, delicious, and diabetes-inducing crystal of sweetness, induced by no more than the tap of a finger. So is occurring now, we believe, with numeric and visualization libraries for Ruby.”
 
-##MDArray Main Properties
+# MDArray Characteristics
 
+* Main Properties
   + Easy calculation for large numerical multi dimensional arrays;
   + Basic types are: boolean, byte, short, int, long, float, double, string, structure;
   + Based on JRuby, which allows importing Java libraries.  Version 0.4.0 only imports Java-NetCDF;
@@ -30,8 +31,7 @@ We believe that the time for a Ruby science and visualization package has come. 
   + Reading of two dimensional arrays from CSV files (mainly for debugging and simple testing purposes);
   + StatList: a list that can grow/shrink and that can compute Parallel Colt descriptive statistics. 
 
-
-* Descriptive statistics methods provided by MDArray:
+* Descriptive statistics methods:
   + auto_correlation, correlation, covariance, durbin_watson, frequencies, geometric_mean, harmonic_mean,
   + kurtosis, lag1, max, mean, mean_deviation, median, min, moment, moment3, moment4, pooled_mean,
   + pooled_variance, product, quantile, quantile_inverse, rank_interpolated, rms, sample_covariance,
@@ -53,7 +53,7 @@ We believe that the time for a Ruby science and visualization package has come. 
 
 * Tested Platform
   + JRuby 1.7.3
-  + Java 7
+  + Java 7, Java 6
 
 * Installation
   + Needs JRuby installed
