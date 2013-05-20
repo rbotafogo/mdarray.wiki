@@ -30,6 +30,7 @@ We believe that the time for a Ruby science and visualization package has come. 
   + Reading of two dimensional arrays from CSV files (mainly for debugging and simple testing purposes);
   + StatList: a list that can grow/shrink and that can compute Parallel Colt descriptive statistics. 
 
+
 * Descriptive statistics methods provided by MDArray:
 
 auto_correlation, correlation, covariance, durbin_watson, frequencies, geometric_mean, harmonic_mean, kurtosis, lag1, max, mean, mean_deviation, median, min, moment, moment3, moment4, pooled_mean, pooled_variance, product, quantile, quantile_inverse, rank_interpolated, rms, sample_covariance, sample_kurtosis, sample_kurtosis_standard_error, sample_skew, sample_skew_standard_error, sample_standard_deviation, sample_variance, sample_weighted_variance, skew, split,  standard_deviation, standard_error, sum, sum_of_inversions, sum_of_logarithms, sum_of_powers, sum_of_power_deviations, sum_of_squares, sum_of_squared_deviations, trimmed_mean, variance, weighted_mean, weighted_rms, weighted_sums, winsorized_mean.
