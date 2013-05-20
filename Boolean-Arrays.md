@@ -60,7 +60,3 @@ class MDArrayTest < Test::Unit::TestCase
       assert_equal("false true false true ", result.to_string)
       
     end
-
-  end
-
-end
