@@ -1,3 +1,40 @@
+MDArray implements a set of descriptive statistics methods for Ruby, making it comparable to many other statistics library found in Ruby.  Those methods are imported from Parallel Colt and should not suffer much impact in performance.  As such, those methods should be quite efficient.
+
+* Statistics functions:
+
+  + auto_correlation: Returns the auto-correlation of a data sequence;
+  + correlation: Returns the correlation of two data sequences. That is     covariance(data1,data2)/(standardDev1*standardDev2);
+  + covariance: Returns the covariance of two data sequences, which is cov(x,y) = (1/(size()-1)) * Sum((x[i]-mean(x)) * (y[i]-mean(y))) . See the math definition;
+  + durbin_whatson: Durbin-Watson computation;
+  + frequencies: Computes the frequency (number of occurances, count) of each distinct value in the given sorted data. After this call returns both distinctValues and frequencies have a new size (which is equal for both), which is the number of distinct values in the sorted data.  Distinct values are filled into distinctValues, starting at index 0. The frequency of each distinct value is filled into frequencies, starting at index 0. As a result, the smallest distinct value (and its frequency) can be found at index 0, the second smallest distinct value (and its frequency) at index 1, ..., the largest distinct value (and its frequency) at index distinctValues.size()-1;
+elements = (5,6,6,7,8,8) --> distinctValues = (5,6,7,8), frequencies = (1,2,1,2)
+  + geometric_mean: Returns the geometric mean of a data sequence. Note that for a geometric mean to be meaningful, the minimum of the data sequence must not be less or equal to zero. 
+The geometric mean is given by pow( Product( data[i] ), 1/size) which is equivalent to Math.exp( Sum( Log(data[i]) ) / size);
+  + harmonic_mean: Returns the harmonic mean of a data sequence.
+  + kurtosis: Returns the kurtosis (aka excess) of a data sequence.
+  + lag-1: Returns the lag-1 autocorrelation of a dataset; Note that this method has semantics different from autoCorrelation(..., 1);
+  + max: Returns the largest member of a data sequence.
+  + mean: Returns the arithmetic mean of a data sequence; That is Sum( data[i] ) / data.size().
+  + mean_deviation: Returns the mean deviation MDArray. That is Sum (Math.abs(data[i]-mean)) / data.size()).
+  + median: Returns the median of the MDArray;
+  + min: Returns the smallest member of the MDArray;
+  + moment: Returns the moment of k-th order with constant c of MDArray, which is Sum( (data[i]-c)k ) / data.size().
+  + pooled_mean: Returns the pooled mean of two MDArrays. That is (size1 * mean1 + size2 * mean2) / (size1 + size2).
+  + pooled_variance: Returns the pooled variance of two MDArrays. That is (size1 * variance1 + size2 * variance2) / (size1 + size2);
+  + product: Returns the product, which is Prod( data[i] ). In other words: data[0]*data[1]*...*data[data.size()-1]. This method uses the equivalent definition: prod = pow( exp( Sum( Log(x[i]) ) / size(), size()).
+  + quantile: Returns the phi-quantile; that is, an element elem for which holds that phi percent of data elements are less than elem. The quantile need not necessarily be contained in the MDArray, it can be a linear interpolation.
+  + quantile_inverse: Returns how many percent of the elements contained in the receiver are <= element. Does linear interpolation if the element is not contained but lies in between two contained elements.
+  + quantiles: Returns the quantiles of the specified percentages. The quantiles need not necessarily be contained in the MDArray, it can be a linear interpolation.
+  + rank_interpolated: Returns the linearly interpolated number of elements in a list less or equal to a given element. The rank is the number of elements <= element. Ranks are of the form {0, 1, 2,..., sortedList.size()}. If no element is <= element, then the rank is zero. If the element lies in between two contained elements, then linear interpolation is used and a non integer value is returned.
+  + rms: Returns the RMS (Root-Mean-Square) of a data sequence. That is Math.sqrt(Sum( data[i]*data[i] ) / data.size()). The RMS of data sequence is the square-root of the mean of the squares of the elements in the MDArray. It is a measure of the average "size" of the elements of MDArray.
+  + sample_kurtosis: Returns the sample kurtosis (aka excess) of MDArray. Ref: R.R. Sokal, F.J. Rohlf, Biometry: the principles and practice of statistics in biological research (W.H. Freeman and Company, New York, 1998, 3rd edition) p. 114-115.
+  + sample_kurtosis_standard_error: Return the standard error of the sample kurtosis. Ref: R.R. Sokal, F.J. Rohlf, Biometry: the principles and practice of statistics in biological research (W.H. Freeman and Company, New York, 1998, 3rd edition) p. 138.
+  + sample_skew: Returns the sample skew of MDArray. Ref: R.R. Sokal, F.J. Rohlf, Biometry: the principles and practice of statistics in biological research (W.H. Freeman and Company, New York, 1998, 3rd edition) p. 114-115.
+  + sample_skew_standard_error: Return the standard error of the sample skew. Ref: R.R. Sokal, F.J. Rohlf, Biometry: the principles and practice of statistics in biological research (W.H. Freeman and Company, New York, 1998, 3rd edition) p. 138.
+
+# Using the statistics methods
+
+
     #-------------------------------------------------------------------------------------
     #
     #-------------------------------------------------------------------------------------
