@@ -1,13 +1,3 @@
-require 'rubygems'
-require "test/unit"
-require 'shoulda'
-
-require 'mdarray'
-
-class MDArrayTest < Test::Unit::TestCase
-
-  context "Arithmetic Tests" do
-
     setup do
 
       # create a = [20 30 40 50]
