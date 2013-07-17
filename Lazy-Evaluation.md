@@ -74,7 +74,6 @@ involves any Ruby method, evaluation of lazy expressions becomes much slower tha
 evaluation.  In order to improve performance, I believe that compilation of expression will 
 be necessary.
 
-  context "Lazy operations" do
 
     setup do
 
