@@ -1,3 +1,79 @@
+Usual MDArray operations are done eagerly, i.e., if @a, @b, @c are three MDArrays then the 
+following:
+
+	@d = @a + @b + @c
+
+will be evaluated as follows: first @a + @b is performed and stored in a temporary variable, 
+then this temporary variable is added to @c.  For large expressions, temporary variables can 
+have significant performance impact.
+
+This version of MDArray introduces lazy evaluation of expressions.  Thus, when in lazy mode:
+
+    @lazy_d = @a + @b + @c
+
+will not evaluate immediately.  Rather, the expression is preprocessed and only executed 
+when required.  Since at execution time the whole expression is known, there is no need 
+for temporary variables as the whole expression is executed at once.  To put MDArray in 
+lazy mode we only need to set its mode to lazy with the following command 
+
+    MDArray.lazy = true  
+
+All expressions after that are by default lazy.  In lazy mode, MDArray resembles Numexpr, 
+however, there is no need to write the expression as a string, and there is no compilation 
+involved. 
+
+MDArray does not implement broadcasting rules as NumPy.  As a result, trying to operate on 
+arrays of different shape raises an exception.  On lazy mode, this exception is raise only at 
+evaluation time, so it is possible to have an invalid lazy array.  To evaluate a lazy array 
+one should use the “[]” method as follows:
+
+    @d = lazy_d[]
+
+@d is now a normal MDArray.  
+
+Lazy MDArrays are really lazy, so let’s assume that 
+
+    @a = [1, 2, 3, 4] and @b = [5, 6, 7, 8].  
+
+Lets also have:
+
+    @l_c = @a + @b.  
+
+Now doing:
+
+    @c = @l_c[], will evaluate @c to [6, 8, 10, 12].  
+
+Now, let´s do: 
+
+    @a[1] = 20 and then @d = @l_c[].  
+
+Now @d evaluates to [25, 8, 10, 12] as the new value of @a is used.
+
+Lazy arrays can be evaluated inside expressions:
+
+    @l_c = (@a + @b)[] + @c
+
+In this example, @l_c is a lazy array, but (@a + @b) is evaluated when the “[]” method is 
+called and then added to @c.  If now the value of @a or @b is changed, the evaluation of 
+@l_c will not be changed as in the previous example.
+
+Finally, lazyness is contagious.  So, let´s assume that we have @l_c as above, a lazy array 
+and we do MDArray.lazy = false.  From this point on in the code, operations will be done 
+eagerly.  Now doing: @e = @d + @l_c, @e is a lazy array as its construction involves a 
+lazy array.  One should be careful when in eager mode mixing lazy and eager arrays:  
+
+    @c = @l_a + (@b + @c)
+
+then, with parenthesis, first (@b + @c) is evaluated eagerly and then added lazily to @l_a, 
+giving a lazy array.
+
+In this version, Lazy evaluation is around 40% less efficient in one machine I tested up to 
+approximately the same performance in another equipment than eager evaluation when only native 
+Java methods (Parallel Colt methods described below) are used in the expression. If expression 
+involves any Ruby method, evaluation of lazy expressions becomes much slower that eager 
+evaluation.  In order to improve performance, I believe that compilation of expression will 
+be necessary.
+
   context "Lazy operations" do
 
     setup do
