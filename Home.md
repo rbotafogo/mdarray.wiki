@@ -25,8 +25,7 @@ Proc.new { |a, b| a + b } and looping through all elements of the arrays.  Procs
 flexible in Ruby; however, from my experience with MDArray, also very slow.
  
 On this version, when available, instead of passing a Proc to the loop, we pass a native Java 
-method.  Available Java methods are those extracted from Parallel Colt and listed below.  
-Note that Parallel Colt has native methods for the following types only: “double”, “float”, 
+method.  Available Java methods are those extracted from Parallel Colt and listed below.  Note that Parallel Colt has native methods for the following types only: “double”, “float”, 
 “long” and “int”. With this change, there was a performance improvement of over 90%, and 
 using MDArray operations is close to native Java operations.  We expect (but have not yet 
 benchmarking data) that this brings MDArray performance close to similar solutions such as 
