@@ -221,4 +221,5 @@ Contributors are welcome.
 * [Views] (https://github.com/rbotafogo/mdarray/wiki/Views)
 * [Statistics] (https://github.com/rbotafogo/mdarray/wiki/Colt-Statistics)
 * [Statistical Lists] (https://github.com/rbotafogo/mdarray/wiki/StatLists)
+* [NetCDF-3 Support] (https://github.com/rbotafogo/mdarray/wiki/NetCDF-3-Writing)
 * [Lazy Evaluation] (https://github.com/rbotafogo/mdarray/wiki/Lazy-Evaluation)
