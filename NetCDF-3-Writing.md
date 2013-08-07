@@ -16,11 +16,12 @@ NASA, but has since diverged and is not compatible with it."
 
 This version of MDArray implements NetCDF-3 file support only.  NetCDF-4 is not yet supported.
 
-  require 'mdarray'
 
-  class NetCDF
+    require 'mdarray'
 
-    attr_reader :dir, :filename, :max_strlen
+    class NetCDF
+
+      attr_reader :dir, :filename, :max_strlen
 
     #---------------------------------------------------------------------------------------
     #
@@ -206,10 +207,10 @@ This version of MDArray implements NetCDF-3 file support only.  NetCDF-4 is not 
 
     end
 
-  end
+    end
 
-  netcdf = NetCDF.new
-  netcdf.define_file
-  netcdf.write_file
-  netcdf.define_one_at_time
-  netcdf.write_one_at_time
+    netcdf = NetCDF.new
+    netcdf.define_file
+    netcdf.write_file
+    netcdf.define_one_at_time
+    netcdf.write_one_at_time
