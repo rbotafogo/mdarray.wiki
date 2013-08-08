@@ -192,6 +192,7 @@ finger. So is occurring now, we believe, with numeric and visualization librarie
 
   + http://rubygems.org/gems/mdarray
   + https://github.com/rbotafogo/mdarray/wiki
+  + Google group: MDArray
 
 ## Contributors:
 
