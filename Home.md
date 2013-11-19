@@ -83,7 +83,6 @@ Every MDMatrix instance has a twin MDArray instance that uses the same backing s
 allows the user to treat the data as either a matrix or an array and use methods either from 
 matrix or array.  The above matrix can be printed as an array:
 
-
     > matrix.mdarray.print
     [[0.00 1.00 2.00 3.00 4.00 5.00 6.00]
      [7.00 8.00 9.00 10.00 11.00 12.00 13.00]
