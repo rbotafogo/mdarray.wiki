@@ -304,4 +304,4 @@ MDArray History:
 * [Statistical Lists] (https://github.com/rbotafogo/mdarray/wiki/StatLists)
 * [NetCDF-3 Support] (https://github.com/rbotafogo/mdarray/wiki/NetCDF-3-Writing)
 * [Lazy Evaluation] (https://github.com/rbotafogo/mdarray/wiki/Lazy-Evaluation)
-* [MDMatrix Utilization] (https://github.com/rbotafogo/mdarray/wiki/Lazy-Evaluation)
+* [MDMatrix Utilization] (https://github.com/rbotafogo/mdarray/wiki/Matrix-Usage)
