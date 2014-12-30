@@ -69,7 +69,7 @@ With an MDMatrix, many linear algebra methods can be easily calculated:
     # make a 4 x 4 matrix and fill it with ´double´ 2.5
     > a = MDMatrix.double([4, 4])
     > a.fill(2.5)
-    > make a 4 x 4 matrix ´b´ from a given function (block)
+    # make a 4 x 4 matrix ´b´ from a given function (block)
     > b = MDMatrix.fromfunction("double", [4, 4]) { |x, y| x + y }
     # add both matrices
     > c = a + b
@@ -103,14 +103,6 @@ All other linear algebra methods are called the same way.
 
     require 'mdarray'
 
-    class MDMatrixTest < Test::Unit::TestCase
-
-      context "Colt Matrix" do
-
-        setup do
-
-   
-        end
 
         #-------------------------------------------------------------------------------------
         #
@@ -426,46 +418,45 @@ All other linear algebra methods are called the same way.
 
           result = matrix1.kron(matrix2)
           p "Kronecker multiplication"
-      result.print
-      printf("\n\n")
+          result.print
+          printf("\n\n")
 
-      print "determinant is: #{result.det}"
-      printf("\n\n")
+          print "determinant is: #{result.det}"
+          printf("\n\n")
 
-      p "norm1"
-      p result.norm1
+          p "norm1"
+          p result.norm1
 
-      p "norm2"
-      p result.norm2
+          p "norm2"
+          p result.norm2
 
-      p "Returns the Frobenius norm of matrix A, which is Sqrt(Sum(A[i,j]^2))"
-      p result.normF
+          p "Returns the Frobenius norm of matrix A, which is Sqrt(Sum(A[i,j]^2))"
+          p result.normF
 
-      p "Returns the infinity norm of matrix A, which is the maximum absolute row sum."
-      p result.norm_infinity
+          p "Returns the infinity norm of matrix A, which is the maximum absolute row sum."
+          p result.norm_infinity
 
-      power3 = result ** 3
-      power3.print 
-      printf("\n\n")
+          power3 = result ** 3
+          power3.print 
+          printf("\n\n")
 
-      p result.trace
+          p result.trace
 
-      trap_lower = result.trapezoidal_lower
-      trap_lower.print
-      printf("\n\n")
+          trap_lower = result.trapezoidal_lower
+          trap_lower.print
+          printf("\n\n")
 
-      p result.vector_norm2
+          p result.vector_norm2
 
-      result.normalize!
-      result.print
-      printf("\n\n")
+          result.normalize!
+          result.print
+          printf("\n\n")
 
-      p "summing all values of result: #{result.sum}"
+          p "summing all values of result: #{result.sum}"
 
-      result.mdarray.print
+          result.mdarray.print
 
-    end
-#=end
+        end
 
     #-------------------------------------------------------------------------------------
     #
