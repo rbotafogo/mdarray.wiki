@@ -140,7 +140,7 @@ MDArray main properties are:
 
  + Homogeneous multidimensional array, a table of elements (usually numbers), all of the 
      same type, indexed by a tuple of positive integers;
- + Support for many linear algebra methods (see bellow);
+ + Support for many linear algebra methods (see below);
  + Easy calculation for large numerical multi dimensional arrays;
  + Basic types are: boolean, byte, short, int, long, float, double, string, structure;
  + Based on JRuby, which allows importing Java libraries;
