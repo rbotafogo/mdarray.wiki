@@ -3,7 +3,7 @@
 Announcement
 ============
 
-MDArray version 0.5.5 has Just been released. MDArray is a multi dimensional array implemented 
+MDArray version 0.5.5 has been released. MDArray is a multi dimensional array implemented 
 for JRuby inspired by NumPy (www.numpy.org) and Masahiro Tanaka´s Narray (narray.rubyforge.org).  
 MDArray stands on the shoulders of Java-NetCDF and Parallel Colt.  At this point MDArray has 
 libraries for linear algebra, mathematical, trigonometric and descriptive statistics methods.
